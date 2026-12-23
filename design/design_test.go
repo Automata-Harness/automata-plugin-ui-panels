@@ -1,0 +1,97 @@
+package design
+
+import (
+	"encoding/json"
+	"os"
+	"reflect"
+	"testing"
+)
+
+func TestCatalogContainsFourteenUniqueSkins(t *testing.T) {
+	catalog := Default()
+	if len(catalog.Styles) != 14 || len(catalog.Themes) != 14 {
+		t.Fatalf("expected 14 styles and themes, got %d/%d", len(catalog.Styles), len(catalog.Themes))
+	}
+	seen := map[string]bool{}
+	for _, style := range catalog.Styles {
+		if seen[style.Name] {
+			t.Fatalf("duplicate skin %s", style.Name)
+		}
+		seen[style.Name] = true
+		if _, _, err := catalog.Find(style.Name); err != nil {
+			t.Fatalf("skin %s: %v", style.Name, err)
+		}
+		if style.Header == "" || style.Tabs == "" || style.Composer == "" || style.GlyphSet == "" {
+			t.Fatalf("skin %s has incomplete chrome: %+v", style.Name, style)
+		}
+	}
+}
+
+func TestPreviewReturnsSwatchAndSample(t *testing.T) {
+	preview, err := Preview("orchid-blueprint")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if preview["skin"] != "orchid-blueprint" {
+		t.Fatalf("unexpected skin: %v", preview["skin"])
+	}
+	swatch, ok := preview["swatch"].([]map[string]string)
+	if !ok || len(swatch) == 0 {
+		t.Fatalf("missing swatch: %#v", preview["swatch"])
+	}
+	if _, err := Preview("missing"); err == nil {
+		t.Fatal("expected error for unknown skin")
+	}
+}
+
+func TestStyledThemesCarrySyntaxPalettes(t *testing.T) {
+	want := map[string]string{
+		"ayu-slate":        "#ff8f70",
+		"paper-editorial":  "#a54524",
+		"phosphor-lab":     "#ff9f6e",
+		"orchid-blueprint": "#ff8fa3",
+	}
+	for _, theme := range Default().Themes {
+		keyword, expected := want[theme.Name]
+		if !expected {
+			continue
+		}
+		if theme.Syntax["keyword"] != keyword || len(theme.Syntax) != 10 {
+			t.Fatalf("theme %s syntax palette missing or wrong: %#v", theme.Name, theme.Syntax)
+		}
+	}
+}
+
+func TestBase16ThemeResolvesRoles(t *testing.T) {
+	tokens := tokensFromBase16(map[string]string{
+		"base00": "#1d1f21", "base05": "#c5c8c6", "base0D": "#81a2be",
+	})
+	if tokens["bg"] != "#1d1f21" || tokens["text"] != "#c5c8c6" || tokens["accent"] != "#81a2be" {
+		t.Fatalf("unexpected base16 mapping: %#v", tokens)
+	}
+}
+
+func TestBundledSkinFileMatchesCatalog(t *testing.T) {
+	path := "testdata/bundled_skins.json"
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read bundled skins: %v", err)
+	}
+	var want any
+	if err := json.Unmarshal(raw, &want); err != nil {
+		t.Fatalf("parse bundled skins: %v", err)
+	}
+	doc := Default().Document()
+	doc["applied"] = map[string]any{"style": Default().DefaultStyle, "theme": Default().DefaultTheme}
+	encoded, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got any
+	if err := json.Unmarshal(encoded, &got); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("bundled_skins.json is stale: regenerate with `go run ./cmd/emit > design/testdata/bundled_skins.json`")
+	}
+}

@@ -1,0 +1,14 @@
+name = "ui-panels"
+version = "0.1.0"
+description = "Go UI plugin adding an echo tool, inspector pane, card block and theme."
+entry = "automata-plugin-ui-panels"
+capabilities = [
+  "tool:register",
+  "ui:pane",
+  "ui:block",
+  "ui:theme",
+  "ui:control",
+  "ui:keys",
+  "hook:observe",
+]
+targets = ["tui", "web", "gui"]
