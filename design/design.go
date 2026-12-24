@@ -60,6 +60,7 @@ type Catalog struct {
 	KeyHints      []string
 	Panels        []map[string]any
 	SessionNaming map[string]any
+	SessionTabs   map[string]any
 	Sidebar       []map[string]any
 }
 
@@ -329,6 +330,22 @@ func Default() Catalog {
 			"fallback_topic":    "New session",
 			"workspace_default": "workspace",
 		},
+		SessionTabs: map[string]any{
+			"width":          22,
+			"gap":            1,
+			"show_index":     false,
+			"show_status":    false,
+			"title_template": "{title}",
+			"order":          "canonical",
+			"selection":      "preserve",
+			"hover_card": map[string]any{
+				"enabled":   true,
+				"max_width": 60,
+				"fields": []string{
+					"id", "status", "workspace", "branch", "model", "agent", "cells", "context",
+				},
+			},
+		},
 		Sidebar: []map[string]any{
 			{"id": "plugin.activity", "title": "Plugin activity", "items": []string{"Go ui-panels", "Automata.pty"}},
 			{"id": "subagents", "title": "Subagents", "source": "snapshot.subagents", "empty": "No subagents running"},
@@ -356,6 +373,7 @@ func (c Catalog) Document() map[string]any {
 		"key_hints":      c.KeyHints,
 		"panels":         c.Panels,
 		"session_naming": c.SessionNaming,
+		"session_tabs":   c.SessionTabs,
 		"sidebar":        c.Sidebar,
 	}
 }

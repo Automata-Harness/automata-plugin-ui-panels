@@ -71,6 +71,25 @@ func TestBase16ThemeResolvesRoles(t *testing.T) {
 	}
 }
 
+func TestDefaultDocumentCarriesSessionTabPolicy(t *testing.T) {
+	doc := Default().Document()
+	tabs, ok := doc["session_tabs"].(map[string]any)
+	if !ok {
+		t.Fatalf("document has no session_tabs policy: %#v", doc["session_tabs"])
+	}
+	if tabs["width"] != 22 || tabs["order"] != "canonical" || tabs["selection"] != "preserve" {
+		t.Fatalf("unexpected session_tabs policy: %#v", tabs)
+	}
+	hover, ok := tabs["hover_card"].(map[string]any)
+	if !ok || hover["enabled"] != true || hover["max_width"] != 60 {
+		t.Fatalf("unexpected hover_card policy: %#v", tabs["hover_card"])
+	}
+	fields, ok := hover["fields"].([]string)
+	if !ok || len(fields) != 8 || fields[0] != "id" || fields[7] != "context" {
+		t.Fatalf("unexpected hover_card fields: %#v", hover["fields"])
+	}
+}
+
 func TestBundledSkinFileMatchesCatalog(t *testing.T) {
 	path := "testdata/bundled_skins.json"
 	raw, err := os.ReadFile(path)
