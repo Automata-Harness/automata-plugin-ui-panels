@@ -102,6 +102,29 @@ func paneScene(pane string) (map[string]any, error) {
 				},
 			},
 		},
+		"custom_pane": map[string]any{
+			"schema_version": 1,
+			"id":             "ui-panels.activity-chart",
+			"title":          "Plugin activity chart",
+			"targets":        []string{"tui", "web", "gui"},
+			"actions":        []string{"focus", "toggle"},
+			"update_rate_hz": 5,
+			"max_width":      24,
+			"max_height":     10,
+			"fallback":       "Activity chart unavailable",
+			"render": map[string]any{
+				"kind":   "canvas",
+				"width":  10,
+				"height": 5,
+				"rows": []string{
+					"  ▃    ▅  ",
+					"  █  ▅ █  ",
+					"  █  █ █ ▃",
+					" ▅█  █ █ █",
+					"▁██▁▁█▁█▁█",
+				},
+			},
+		},
 	}, nil
 }
 
