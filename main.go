@@ -44,7 +44,7 @@ func register() map[string]any {
 				"surfaces":    []string{"tui", "web", "gui"},
 				"palette":     true,
 				"slash":       "/status",
-				"keys":        []string{"alt+v"},
+				"keys":        []string{"alt+y"},
 			},
 		},
 		"event_subscriptions": []map[string]any{
