@@ -35,6 +35,22 @@ func register() map[string]any {
 			{"id": "ui-panels.status", "label": "Show Go plugin status", "keys": []string{"alt+v"}, "context": "conversation"},
 			{"id": "ui-panels.open-pane", "label": "Open Go plugin pane", "keys": []string{"alt+b"}, "context": "conversation"},
 		},
+		"commands": []map[string]any{
+			{
+				"id":          "ui-panels.status",
+				"title":       "Show Go plugin status",
+				"description": "Notify with the active plugin skin and theme",
+				"contexts":    []string{"global", "palette", "slash"},
+				"surfaces":    []string{"tui", "web", "gui"},
+				"palette":     true,
+				"slash":       "/status",
+				"keys":        []string{"alt+v"},
+			},
+		},
+		"event_subscriptions": []map[string]any{
+			{"topic": "session.finished", "filters": map[string]string{}, "delivery": "ordered"},
+			{"topic": "tool.completed", "filters": map[string]string{}, "delivery": "ordered"},
+		},
 	}
 }
 
@@ -200,6 +216,21 @@ func handle(method string, raw json.RawMessage) (any, error) {
 			}, nil
 		default:
 			return nil, fmt.Errorf("unknown plugin action %q", params.ID)
+		}
+	case "command.invoke":
+		var params map[string]any
+		_ = json.Unmarshal(raw, &params)
+		id, _ := params["id"].(string)
+		switch id {
+		case "ui-panels.status":
+			return map[string]any{
+				"ok": true,
+				"effects": []map[string]any{
+					{"type": "notify", "text": "Go ui-panels plugin active: 14 skins, theme " + appliedTheme},
+				},
+			}, nil
+		default:
+			return nil, fmt.Errorf("unknown plugin command %q", id)
 		}
 	case "hook.event":
 		var params struct {

@@ -5,7 +5,7 @@ entry = "automata-plugin-ui-panels"
 manifest_version = 2
 
 [runtime]
-capabilities = ["tool:register", "hook:observe"]
+capabilities = ["tool:register", "hook:observe", "command:register"]
 
 [ui.tui]
 capabilities = ["ui:pane", "ui:block", "ui:theme", "ui:control", "ui:keys"]
