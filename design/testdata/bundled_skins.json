@@ -23,6 +23,177 @@
       "title": "Go UI plugin"
     }
   ],
+  "regions": [
+    {
+      "fallback": "Header",
+      "hints": {
+        "gui.aria-label": "Header",
+        "plugin.owner": "ui-panels",
+        "tui.region": "header",
+        "web.aria-label": "Header"
+      },
+      "id": "header",
+      "kind": "box",
+      "text": "Header region",
+      "title": "Header"
+    },
+    {
+      "fallback": "Sessions",
+      "hints": {
+        "gui.aria-label": "Session tabs",
+        "plugin.owner": "ui-panels",
+        "tui.region": "session_tabs",
+        "web.aria-label": "Session tabs"
+      },
+      "id": "session_tabs",
+      "kind": "tab-strip",
+      "text": "Session tabs region",
+      "title": "Session tabs"
+    },
+    {
+      "fallback": "Session details",
+      "hints": {
+        "gui.aria-label": "Session details",
+        "plugin.owner": "ui-panels",
+        "tui.region": "session_tab_hover",
+        "web.aria-label": "Session details"
+      },
+      "id": "session_tab_hover",
+      "kind": "hover-card",
+      "text": "Session tab hover region",
+      "title": "Session details"
+    },
+    {
+      "fallback": "No sessions",
+      "hints": {
+        "gui.aria-label": "Sidebar",
+        "plugin.owner": "ui-panels",
+        "tui.region": "sidebar",
+        "web.aria-label": "Sidebar"
+      },
+      "id": "sidebar",
+      "kind": "list",
+      "text": "Sidebar region",
+      "title": "Sidebar"
+    },
+    {
+      "fallback": "Panel unavailable",
+      "hints": {
+        "gui.aria-label": "Sidebar panel",
+        "plugin.owner": "ui-panels",
+        "tui.region": "sidebar_panel",
+        "web.aria-label": "Sidebar panel"
+      },
+      "id": "sidebar_panel",
+      "kind": "card",
+      "text": "Sidebar panel region",
+      "title": "Sidebar panel"
+    },
+    {
+      "fallback": "No messages",
+      "hints": {
+        "gui.aria-label": "Transcript",
+        "plugin.owner": "ui-panels",
+        "tui.region": "transcript",
+        "web.aria-label": "Transcript"
+      },
+      "id": "transcript",
+      "kind": "stack",
+      "text": "Conversation transcript region",
+      "title": "Transcript"
+    },
+    {
+      "fallback": "Views",
+      "hints": {
+        "gui.aria-label": "View tabs",
+        "plugin.owner": "ui-panels",
+        "tui.region": "view_tabs",
+        "web.aria-label": "View tabs"
+      },
+      "id": "view_tabs",
+      "kind": "tab-strip",
+      "text": "View tabs region",
+      "title": "View tabs"
+    },
+    {
+      "fallback": "Message composer unavailable",
+      "hints": {
+        "gui.aria-label": "Composer",
+        "plugin.owner": "ui-panels",
+        "tui.region": "composer",
+        "web.aria-label": "Composer"
+      },
+      "id": "composer",
+      "kind": "box",
+      "text": "Composer region",
+      "title": "Composer"
+    },
+    {
+      "fallback": "Footer",
+      "hints": {
+        "gui.aria-label": "Footer",
+        "plugin.owner": "ui-panels",
+        "tui.region": "footer",
+        "web.aria-label": "Footer"
+      },
+      "id": "footer",
+      "kind": "text",
+      "text": "Footer region",
+      "title": "Footer"
+    },
+    {
+      "fallback": "Modal unavailable",
+      "hints": {
+        "gui.aria-label": "Modal",
+        "plugin.owner": "ui-panels",
+        "tui.region": "modal",
+        "web.aria-label": "Modal"
+      },
+      "id": "modal",
+      "kind": "modal",
+      "text": "Modal region",
+      "title": "Modal"
+    },
+    {
+      "fallback": "Picker unavailable",
+      "hints": {
+        "gui.aria-label": "Picker",
+        "plugin.owner": "ui-panels",
+        "tui.region": "picker",
+        "web.aria-label": "Picker"
+      },
+      "id": "picker",
+      "kind": "list",
+      "text": "Picker region",
+      "title": "Picker"
+    },
+    {
+      "fallback": "No commands",
+      "hints": {
+        "gui.aria-label": "Command palette",
+        "plugin.owner": "ui-panels",
+        "tui.region": "palette",
+        "web.aria-label": "Command palette"
+      },
+      "id": "palette",
+      "kind": "list",
+      "text": "Palette region",
+      "title": "Command palette"
+    },
+    {
+      "fallback": "No notices",
+      "hints": {
+        "gui.aria-label": "Toasts",
+        "plugin.owner": "ui-panels",
+        "tui.region": "toasts",
+        "web.aria-label": "Toasts"
+      },
+      "id": "toasts",
+      "kind": "toast",
+      "text": "Toast region",
+      "title": "Toasts"
+    }
+  ],
   "session_naming": {
     "enabled": true,
     "fallback_topic": "New session",
@@ -34,7 +205,16 @@
     "gap": 1,
     "hover_card": {
       "enabled": true,
-      "fields": ["id", "status", "workspace", "branch", "model", "agent", "cells", "context"],
+      "fields": [
+        "id",
+        "status",
+        "workspace",
+        "branch",
+        "model",
+        "agent",
+        "cells",
+        "context"
+      ],
       "max_width": 60
     },
     "order": "canonical",
@@ -47,7 +227,10 @@
   "sidebar": [
     {
       "id": "plugin.activity",
-      "items": ["Go ui-panels", "Automata.pty"],
+      "items": [
+        "Go ui-panels",
+        "Automata.pty"
+      ],
       "title": "Plugin activity"
     },
     {

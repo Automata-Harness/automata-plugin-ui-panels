@@ -62,6 +62,7 @@ type Catalog struct {
 	SessionNaming map[string]any
 	SessionTabs   map[string]any
 	Sidebar       []map[string]any
+	Regions       []map[string]any
 }
 
 func baseStyle(name, label, description string) Style {
@@ -301,6 +302,50 @@ func Themes() []Theme {
 	}
 }
 
+// Regions returns the default definitions for every non-protected displayed
+// region. Protected authority regions are host-owned and intentionally absent.
+func Regions() []map[string]any {
+	type regionDef struct {
+		id       string
+		kind     string
+		title    string
+		text     string
+		fallback string
+	}
+	defs := []regionDef{
+		{"header", "box", "Header", "Header region", "Header"},
+		{"session_tabs", "tab-strip", "Session tabs", "Session tabs region", "Sessions"},
+		{"session_tab_hover", "hover-card", "Session details", "Session tab hover region", "Session details"},
+		{"sidebar", "list", "Sidebar", "Sidebar region", "No sessions"},
+		{"sidebar_panel", "card", "Sidebar panel", "Sidebar panel region", "Panel unavailable"},
+		{"transcript", "stack", "Transcript", "Conversation transcript region", "No messages"},
+		{"view_tabs", "tab-strip", "View tabs", "View tabs region", "Views"},
+		{"composer", "box", "Composer", "Composer region", "Message composer unavailable"},
+		{"footer", "text", "Footer", "Footer region", "Footer"},
+		{"modal", "modal", "Modal", "Modal region", "Modal unavailable"},
+		{"picker", "list", "Picker", "Picker region", "Picker unavailable"},
+		{"palette", "list", "Command palette", "Palette region", "No commands"},
+		{"toasts", "toast", "Toasts", "Toast region", "No notices"},
+	}
+	out := make([]map[string]any, 0, len(defs))
+	for _, def := range defs {
+		out = append(out, map[string]any{
+			"id":       def.id,
+			"kind":     def.kind,
+			"title":    def.title,
+			"text":     def.text,
+			"fallback": def.fallback,
+			"hints": map[string]any{
+				"plugin.owner":   "ui-panels",
+				"web.aria-label": def.title,
+				"gui.aria-label": def.title,
+				"tui.region":     def.id,
+			},
+		})
+	}
+	return out
+}
+
 // Default returns the complete design system document.
 func Default() Catalog {
 	return Catalog{
@@ -350,6 +395,7 @@ func Default() Catalog {
 			{"id": "plugin.activity", "title": "Plugin activity", "items": []string{"Go ui-panels", "Automata.pty"}},
 			{"id": "subagents", "title": "Subagents", "source": "snapshot.subagents", "empty": "No subagents running"},
 		},
+		Regions: Regions(),
 	}
 }
 
@@ -375,6 +421,7 @@ func (c Catalog) Document() map[string]any {
 		"session_naming": c.SessionNaming,
 		"session_tabs":   c.SessionTabs,
 		"sidebar":        c.Sidebar,
+		"regions":        c.Regions,
 	}
 }
 

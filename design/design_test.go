@@ -114,3 +114,33 @@ func TestBundledSkinFileMatchesCatalog(t *testing.T) {
 		t.Fatalf("bundled_skins.json is stale: regenerate with `go run ./cmd/emit > design/testdata/bundled_skins.json`")
 	}
 }
+
+func TestDefaultDocumentCarriesEveryDisplayedRegionDefinition(t *testing.T) {
+	doc := Default().Document()
+	regions, ok := doc["regions"].([]map[string]any)
+	if !ok || len(regions) != 13 {
+		t.Fatalf("expected 13 region definitions, got %#v", doc["regions"])
+	}
+	seen := map[string]bool{}
+	for _, region := range regions {
+		id, _ := region["id"].(string)
+		seen[id] = true
+		hints, _ := region["hints"].(map[string]any)
+		if hints["plugin.owner"] != "ui-panels" || hints["tui.region"] != id {
+			t.Fatalf("region %s missing stable hints: %#v", id, hints)
+		}
+		if region["fallback"] == "" {
+			t.Fatalf("region %s missing fallback", id)
+		}
+	}
+	for _, id := range []string{"header", "session_tabs", "session_tab_hover", "sidebar", "sidebar_panel", "transcript", "view_tabs", "composer", "footer", "modal", "picker", "palette", "toasts"} {
+		if !seen[id] {
+			t.Fatalf("missing region definition %s", id)
+		}
+	}
+	for _, protected := range []string{"permission.prompt", "trust.request", "auth.prompt", "policy.denial", "audit.warning", "plugin.consent"} {
+		if seen[protected] {
+			t.Fatalf("protected region %s must not be plugin-defined", protected)
+		}
+	}
+}
