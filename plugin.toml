@@ -1,0 +1,17 @@
+name = "automata-ui"
+version = "0.1.0"
+description = "Automata UI plugin adding an echo tool, inspector pane, card block and theme."
+entry = "automata-plugin-ui-panels"
+manifest_version = 2
+
+[runtime]
+capabilities = ["tool:register", "hook:observe", "command:register"]
+
+[ui.tui]
+capabilities = ["ui:pane", "ui:block", "ui:theme", "ui:control", "ui:keys"]
+
+[ui.web]
+capabilities = ["ui:pane", "ui:block", "ui:theme", "ui:control", "ui:keys"]
+
+[ui.gui]
+capabilities = ["ui:pane", "ui:block", "ui:theme", "ui:control", "ui:keys"]
