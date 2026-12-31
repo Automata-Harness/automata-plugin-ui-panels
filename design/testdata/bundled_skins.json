@@ -205,16 +205,7 @@
     "gap": 1,
     "hover_card": {
       "enabled": true,
-      "fields": [
-        "id",
-        "status",
-        "workspace",
-        "branch",
-        "model",
-        "agent",
-        "cells",
-        "context"
-      ],
+      "fields": ["id", "status", "workspace", "branch", "model", "agent", "cells", "context"],
       "max_width": 60
     },
     "order": "canonical",
@@ -227,9 +218,7 @@
   "sidebar": [
     {
       "id": "plugin.activity",
-      "items": [
-        "automata-tui-panel"
-      ],
+      "items": ["automata-tui-panel"],
       "title": "Plugins"
     },
     {
