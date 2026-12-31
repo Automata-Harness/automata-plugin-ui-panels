@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Automata-Harness/replen-plugin-sdk"
-	"github.com/Automata-Harness/replen-plugin-ui-panels/design"
+	"github.com/replen-harness/replen-plugin-sdk"
+	"github.com/replen-harness/replen-plugin-ui-panels/design"
 )
 
 func register() map[string]any {
