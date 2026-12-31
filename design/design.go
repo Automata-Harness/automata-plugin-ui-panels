@@ -1,4 +1,4 @@
-// Package design is the Go-owned design system for the Automata TUI and
+// Package design is the Go-owned design system for the Replen TUI and
 // shared surfaces. Every skin is data: palette tokens, layout metrics, chrome
 // recipes and glyph sets. The Rust renderer interprets this document and has
 // no style names in it.
@@ -400,7 +400,7 @@ func Regions() []map[string]any {
 			"text":     def.text,
 			"fallback": def.fallback,
 			"hints": map[string]any{
-				"plugin.owner":   "automata-ui",
+				"plugin.owner":   "replen-ui",
 				"web.aria-label": def.title,
 				"gui.aria-label": def.title,
 				"tui.region":     def.id,
@@ -414,7 +414,7 @@ func Regions() []map[string]any {
 func Default() Catalog {
 	return Catalog{
 		Version:      2,
-		Label:        "Automata UI",
+		Label:        "Replen UI",
 		DefaultStyle: "ayu-slate",
 		DefaultTheme: "ayu-slate",
 		Styles:       Styles(),
@@ -426,7 +426,7 @@ func Default() Catalog {
 		},
 		Panels: []map[string]any{
 			{
-				"id": "ui-panels", "title": "Automata UI",
+				"id": "ui-panels", "title": "Replen UI",
 				"controls": []map[string]any{
 					{"id": "focus", "label": "Ayu Slate layout"},
 				},
@@ -456,7 +456,7 @@ func Default() Catalog {
 			},
 		},
 		Sidebar: []map[string]any{
-			{"id": "plugin.activity", "title": "Plugins", "items": []string{"automata-tui-panel"}},
+			{"id": "plugin.activity", "title": "Plugins", "items": []string{"replen-tui-panel"}},
 			{"id": "subagents", "title": "Subagents", "source": "snapshot.subagents", "empty": "No subagents running"},
 		},
 		Regions: Regions(),

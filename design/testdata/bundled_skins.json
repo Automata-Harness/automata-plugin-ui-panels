@@ -10,7 +10,7 @@
     "Alt-C plugin controls",
     "Ctrl-P palette: plugin styles/themes"
   ],
-  "label": "Automata UI",
+  "label": "Replen UI",
   "panels": [
     {
       "controls": [
@@ -20,7 +20,7 @@
         }
       ],
       "id": "ui-panels",
-      "title": "Automata UI"
+      "title": "Replen UI"
     }
   ],
   "regions": [
@@ -28,7 +28,7 @@
       "fallback": "Header",
       "hints": {
         "gui.aria-label": "Header",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "header",
         "web.aria-label": "Header"
       },
@@ -41,7 +41,7 @@
       "fallback": "Sessions",
       "hints": {
         "gui.aria-label": "Session tabs",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "session_tabs",
         "web.aria-label": "Session tabs"
       },
@@ -54,7 +54,7 @@
       "fallback": "Session details",
       "hints": {
         "gui.aria-label": "Session details",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "session_tab_hover",
         "web.aria-label": "Session details"
       },
@@ -67,7 +67,7 @@
       "fallback": "No sessions",
       "hints": {
         "gui.aria-label": "Sidebar",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "sidebar",
         "web.aria-label": "Sidebar"
       },
@@ -80,7 +80,7 @@
       "fallback": "Panel unavailable",
       "hints": {
         "gui.aria-label": "Sidebar panel",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "sidebar_panel",
         "web.aria-label": "Sidebar panel"
       },
@@ -93,7 +93,7 @@
       "fallback": "No messages",
       "hints": {
         "gui.aria-label": "Transcript",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "transcript",
         "web.aria-label": "Transcript"
       },
@@ -106,7 +106,7 @@
       "fallback": "Views",
       "hints": {
         "gui.aria-label": "View tabs",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "view_tabs",
         "web.aria-label": "View tabs"
       },
@@ -119,7 +119,7 @@
       "fallback": "Message composer unavailable",
       "hints": {
         "gui.aria-label": "Composer",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "composer",
         "web.aria-label": "Composer"
       },
@@ -132,7 +132,7 @@
       "fallback": "Footer",
       "hints": {
         "gui.aria-label": "Footer",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "footer",
         "web.aria-label": "Footer"
       },
@@ -145,7 +145,7 @@
       "fallback": "Modal unavailable",
       "hints": {
         "gui.aria-label": "Modal",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "modal",
         "web.aria-label": "Modal"
       },
@@ -158,7 +158,7 @@
       "fallback": "Picker unavailable",
       "hints": {
         "gui.aria-label": "Picker",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "picker",
         "web.aria-label": "Picker"
       },
@@ -171,7 +171,7 @@
       "fallback": "No commands",
       "hints": {
         "gui.aria-label": "Command palette",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "palette",
         "web.aria-label": "Command palette"
       },
@@ -184,7 +184,7 @@
       "fallback": "No notices",
       "hints": {
         "gui.aria-label": "Toasts",
-        "plugin.owner": "automata-ui",
+        "plugin.owner": "replen-ui",
         "tui.region": "toasts",
         "web.aria-label": "Toasts"
       },
@@ -218,7 +218,7 @@
   "sidebar": [
     {
       "id": "plugin.activity",
-      "items": ["automata-tui-panel"],
+      "items": ["replen-tui-panel"],
       "title": "Plugins"
     },
     {
