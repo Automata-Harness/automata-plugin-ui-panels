@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	sdk "github.com/Automata-Harness/replen-plugin-sdk"
+	sdk "github.com/replen-harness/replen-plugin-sdk"
 )
 
 func manifestString(text, key string) (string, bool) {

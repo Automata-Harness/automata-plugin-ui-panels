@@ -1,3 +1,3 @@
 # Pinned sibling repositories for component CI and fresh-clone bootstrap.
 [repo]
-"replen-plugin-sdk" = { repository = "Automata-Harness/automata-plugin-sdk", commit = "116b57226fb46a10beb1bc8f84c51212c9e8c4ca" }
+"replen-plugin-sdk" = { repository = "replen-harness/replen-plugin-sdk", commit = "4f3051ca92aaf9d49f6c4820124a5b2967cd2b35" }

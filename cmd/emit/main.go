@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/Automata-Harness/replen-plugin-ui-panels/design"
+	"github.com/replen-harness/replen-plugin-ui-panels/design"
 )
 
 func main() {
