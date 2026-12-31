@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	sdk "github.com/Automata-Harness/automata-plugin-sdk"
+	sdk "github.com/replen-harness/replen-plugin-sdk"
 )
 
 func manifestString(text, key string) (string, bool) {
@@ -64,7 +64,7 @@ func TestPluginManifestContract(t *testing.T) {
 	if err := sdk.ValidateManifest(manifest); err != nil {
 		t.Fatalf("plugin.toml violates manifest v2 contract: %v", err)
 	}
-	if manifest.Name == "automata-ui" && manifest.Runtime == nil {
-		t.Fatalf("automata-ui must declare a runtime part")
+	if manifest.Name == "replen-ui" && manifest.Runtime == nil {
+		t.Fatalf("replen-ui must declare a runtime part")
 	}
 }

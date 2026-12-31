@@ -6,20 +6,20 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Automata-Harness/automata-plugin-sdk"
-	"github.com/Automata-Harness/automata-plugin-ui-panels/design"
+	"github.com/replen-harness/replen-plugin-sdk"
+	"github.com/replen-harness/replen-plugin-ui-panels/design"
 )
 
 func register() map[string]any {
 	return map[string]any{
-		"name":    "automata-ui",
+		"name":    "replen-ui",
 		"version": "0.1.0",
 		"tools": []map[string]any{
 			{"name": "echo", "description": "Echo text through the Go plugin boundary."},
 			{"name": "stats", "description": "Return deterministic plugin diagnostics."},
 		},
 		"panes": []map[string]any{
-			{"id": "ui-panels", "title": "Automata UI"},
+			{"id": "ui-panels", "title": "Replen UI"},
 		},
 		"blocks": []map[string]any{
 			{"kind": "plugin-card", "fallback": "[plugin card]"},
@@ -31,14 +31,14 @@ func register() map[string]any {
 			{"id": "tui", "label": "TUI controls"},
 		},
 		"keybindings": []map[string]any{
-			{"id": "automata-ui.cycle-theme", "label": "Cycle plugin theme", "keys": []string{"alt+g"}, "context": "global"},
-			{"id": "automata-ui.status", "label": "Show automata-ui status", "keys": []string{"alt+v"}, "context": "conversation"},
-			{"id": "automata-ui.open-pane", "label": "Open automata-ui pane", "keys": []string{"alt+b"}, "context": "conversation"},
+			{"id": "replen-ui.cycle-theme", "label": "Cycle plugin theme", "keys": []string{"alt+g"}, "context": "global"},
+			{"id": "replen-ui.status", "label": "Show replen-ui status", "keys": []string{"alt+v"}, "context": "conversation"},
+			{"id": "replen-ui.open-pane", "label": "Open replen-ui pane", "keys": []string{"alt+b"}, "context": "conversation"},
 		},
 		"commands": []map[string]any{
 			{
-				"id":          "automata-ui.status",
-				"title":       "Show automata-ui status",
+				"id":          "replen-ui.status",
+				"title":       "Show replen-ui status",
 				"description": "Notify with the active plugin skin and theme",
 				"contexts":    []string{"global", "palette", "slash"},
 				"surfaces":    []string{"tui", "web", "gui"},
@@ -88,10 +88,10 @@ func paneScene(pane string) (map[string]any, error) {
 	}
 	return map[string]any{
 		"scene": map[string]any{
-			"title": "Automata UI",
+			"title": "Replen UI",
 			"nodes": []map[string]any{
 				{
-					"id": "plugin-automata-ui", "role": "region", "name": "Automata UI",
+					"id": "plugin-replen-ui", "role": "region", "name": "Replen UI",
 					"text":    "Out-of-process Go plugin: echo tool, inspector pane and observer hook registered through the Rust host.",
 					"actions": []string{}, "state": map[string]any{"visible": true},
 				},
@@ -172,7 +172,7 @@ func handle(method string, raw json.RawMessage) (any, error) {
 		}
 		_ = json.Unmarshal(raw, &params)
 		switch params.ID {
-		case "automata-ui.cycle-theme", "ui-panels.cycle-theme":
+		case "replen-ui.cycle-theme", "ui-panels.cycle-theme":
 			names := design.SkinNames()
 			next := names[0]
 			for index, name := range names {
@@ -188,21 +188,21 @@ func handle(method string, raw json.RawMessage) (any, error) {
 					{"type": "apply_theme", "theme": next},
 				},
 			}, nil
-		case "automata-ui.status", "ui-panels.status":
+		case "replen-ui.status", "ui-panels.status":
 			return map[string]any{
 				"ok": true,
 				"effects": []map[string]any{
-					{"type": "notify", "text": fmt.Sprintf("automata-ui plugin active: %d skins, theme %s", len(design.SkinNames()), appliedTheme)},
+					{"type": "notify", "text": fmt.Sprintf("replen-ui plugin active: %d skins, theme %s", len(design.SkinNames()), appliedTheme)},
 				},
 			}, nil
-		case "automata-ui.open-pane", "ui-panels.open-pane":
+		case "replen-ui.open-pane", "ui-panels.open-pane":
 			return map[string]any{
 				"ok": true,
 				"effects": []map[string]any{
 					{"type": "open_pane", "pane": "ui-panels"},
 				},
 			}, nil
-		case "automata-ui.name-session", "ui-panels.name-session":
+		case "replen-ui.name-session", "ui-panels.name-session":
 			workspace, _ := params.Context["workspace"].(string)
 			day, _ := params.Context["day"].(string)
 			clock, _ := params.Context["time"].(string)
@@ -222,11 +222,11 @@ func handle(method string, raw json.RawMessage) (any, error) {
 		_ = json.Unmarshal(raw, &params)
 		id, _ := params["id"].(string)
 		switch id {
-		case "automata-ui.status", "ui-panels.status":
+		case "replen-ui.status", "ui-panels.status":
 			return map[string]any{
 				"ok": true,
 				"effects": []map[string]any{
-					{"type": "notify", "text": fmt.Sprintf("automata-ui plugin active: %d skins, theme %s", len(design.SkinNames()), appliedTheme)},
+					{"type": "notify", "text": fmt.Sprintf("replen-ui plugin active: %d skins, theme %s", len(design.SkinNames()), appliedTheme)},
 				},
 			}, nil
 		default:

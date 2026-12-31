@@ -1,7 +1,7 @@
-name = "automata-ui"
+name = "replen-ui"
 version = "0.1.0"
-description = "Automata UI plugin adding an echo tool, inspector pane, card block and theme."
-entry = "automata-plugin-ui-panels"
+description = "Replen UI plugin adding an echo tool, inspector pane, card block and theme."
+entry = "replen-plugin-ui-panels"
 manifest_version = 2
 
 [runtime]

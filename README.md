@@ -1,6 +1,6 @@
-# automata-plugin-ui-panels
+# replen-plugin-ui-panels
 
-Automata UI Go plugin adding the `echo` and `stats` tools, an inspector pane, a card block, a theme and skin catalog, a `/status` command and session naming behavior.
+Replen UI Go plugin adding the `echo` and `stats` tools, an inspector pane, a card block, a theme and skin catalog, a `/status` command and session naming behavior.
 
 ## Status
 
@@ -13,10 +13,10 @@ Prerequisites: Go 1.22. From a fresh clone:
 ```sh
 bash scripts/bootstrap-dev.sh
 go test ./...
-go build -o /tmp/automata-plugin-ui-panels .
+go build -o /tmp/replen-plugin-ui-panels .
 ```
 
-`bootstrap-dev.sh` clones the pinned `automata-plugin-sdk` sibling listed in `deps.toml` and installs the commit hook.
+`bootstrap-dev.sh` clones the pinned `replen-plugin-sdk` sibling listed in `deps.toml` and installs the commit hook.
 
 ## Package layout
 
@@ -27,17 +27,17 @@ go build -o /tmp/automata-plugin-ui-panels .
 | `cmd/emit/main.go`                                   | Command that prints the bundled design document as JSON                                                                                                                               |
 | `plugin.toml`                                        | Manifest v2 declaring runtime capabilities and TUI, Web and GUI contributions                                                                                                         |
 | `manifest_contract_test.go`, `design/design_test.go` | Manifest contract and design catalog tests                                                                                                                                            |
-| `deps.toml`                                          | Pinned `automata-plugin-sdk` commit used by bootstrap                                                                                                                                 |
+| `deps.toml`                                          | Pinned `replen-plugin-sdk` commit used by bootstrap                                                                                                                                   |
 
 ## Quickstart
 
 Build the plugin, place it and its manifest in a workspace layer, and validate it:
 
 ```sh
-go build -o /tmp/automata-plugin-ui-panels .
-mkdir -p .automata/plugins/automata-ui
-cp plugin.toml /tmp/automata-plugin-ui-panels .automata/plugins/automata-ui/
-automata extensions plugins validate --root .
+go build -o /tmp/replen-plugin-ui-panels .
+mkdir -p .replen/plugins/replen-ui
+cp plugin.toml /tmp/replen-plugin-ui-panels .replen/plugins/replen-ui/
+replen extensions plugins validate --root .
 ```
 
 Print the bundled design document with:
@@ -50,7 +50,7 @@ go run ./cmd/emit
 
 - Plugin contract and implementation: [plugin.toml](plugin.toml), [main.go](main.go)
 - Design system: [design/design.go](design/design.go), [cmd/emit/main.go](cmd/emit/main.go)
-- Umbrella docs: [plugin authoring](../automata/docs/plugin-authoring.md), [extensions](../automata/docs/extensions.md), [install](../automata/docs/install.md), [tui](../automata/docs/tui.md)
+- Umbrella docs: [plugin authoring](../replen/docs/plugin-authoring.md), [extensions](../replen/docs/extensions.md), [install](../replen/docs/install.md), [tui](../replen/docs/tui.md)
 
 ## Contributing
 

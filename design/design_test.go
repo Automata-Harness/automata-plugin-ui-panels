@@ -141,7 +141,7 @@ func TestDefaultDocumentCarriesEveryDisplayedRegionDefinition(t *testing.T) {
 		id, _ := region["id"].(string)
 		seen[id] = true
 		hints, _ := region["hints"].(map[string]any)
-		if hints["plugin.owner"] != "automata-ui" || hints["tui.region"] != id {
+		if hints["plugin.owner"] != "replen-ui" || hints["tui.region"] != id {
 			t.Fatalf("region %s missing stable hints: %#v", id, hints)
 		}
 		if region["fallback"] == "" {
