@@ -25,7 +25,7 @@ go build -o /tmp/replen-plugin-ui-panels .
 | `main.go`                                            | Plugin entrypoint; registers tools, pane, block, themes, controls, keybindings, `/status` command, event subscriptions and session naming; serves the plugin loop through `sdk.Serve` |
 | `design/`                                            | Bundled design system: skin catalog, previews, theme roles and default UI document                                                                                                    |
 | `cmd/emit/main.go`                                   | Command that prints the bundled design document as JSON                                                                                                                               |
-| `plugin.toml`                                        | Manifest v2 declaring runtime capabilities and TUI, Web and GUI contributions                                                                                                         |
+| `plugin.toml`                                        | Manifest declaring runtime capabilities and TUI, Web and GUI contributions                                                                                                         |
 | `manifest_contract_test.go`, `design/design_test.go` | Manifest contract and design catalog tests                                                                                                                                            |
 | `deps.toml`                                          | Pinned `replen-plugin-sdk` commit used by bootstrap                                                                                                                                   |
 

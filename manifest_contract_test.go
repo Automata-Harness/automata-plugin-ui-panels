@@ -62,7 +62,7 @@ func TestPluginManifestContract(t *testing.T) {
 	}
 	manifest.UI = ui
 	if err := sdk.ValidateManifest(manifest); err != nil {
-		t.Fatalf("plugin.toml violates manifest v2 contract: %v", err)
+		t.Fatalf("plugin.toml violates the manifest contract: %v", err)
 	}
 	if manifest.Name == "replen-ui" && manifest.Runtime == nil {
 		t.Fatalf("replen-ui must declare a runtime part")
